@@ -1,5 +1,6 @@
 "use client"
 
+import React, { useState, useEffect } from "react"
 import { TrendingUp } from "lucide-react"
 import { Area, AreaChart, XAxis } from "recharts"
 
@@ -37,13 +38,26 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export default function RevenueChartCard() {
+  const [revenu, setRevenu] = useState("$0")
+
+  useEffect(() => {
+    const updateRevenu = () => {
+      const saved = localStorage.getItem("revenu")
+      if (saved) setRevenu(`$${Number(saved).toLocaleString()}`)
+    }
+    updateRevenu()
+    window.addEventListener("financialsUpdated", updateRevenu)
+    return () => window.removeEventListener("financialsUpdated", updateRevenu)
+  }, [])
+
+
   return (
     <Card className="h-full overflow-hidden">
       <CardHeader>
         <div>
             <CardDescription className="text-lg">Total Revenue</CardDescription>
             <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-                $1,250.00
+                {revenu}
             </CardTitle>
         </div>
         <div className="flex items-center gap-1 text-sm font-medium text-green-600">
