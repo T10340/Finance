@@ -1,8 +1,8 @@
-const nextConfig = {
-  output: "export",
-  basePath: "/pulse-ui-next",
-  assetPrefix: "/pulse-ui-next/",
-  trailingSlash: true,
+import type { NextConfig } from 'next'
+
+const nextConfig: NextConfig = {
+  // output: "export",
+  // trailingSlash: true,
 }
 
-module.exports = nextConfig
+export default nextConfig

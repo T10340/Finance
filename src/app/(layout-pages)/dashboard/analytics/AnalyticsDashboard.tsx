@@ -6,6 +6,7 @@ import React, { Suspense, lazy } from "react"
 const WelcomeBannerCard = lazy(() => import("./welcome-banner-card"))
 const RevenueChartCard = lazy(() => import("./revenue-chart-card"))
 const VisitorsChartCard = lazy(() => import("./visitors-chart-card"))
+const SavingsChartCard = lazy(() => import("./savings-chart-card"))
 const ActivityInsights = lazy(() => import("./activity-insights"))
 const WebsiteAnalytics = lazy(() => import("./WebsiteAnalytics"))
 const TransactionsCard = lazy(() => import("./transactions-card"))
@@ -13,6 +14,7 @@ const CompletionRate = lazy(() => import("./CompletionRate"))
 const BrowserStats = lazy(() => import("./BrowserStats"))
 const TrafficTable = lazy(() => import("./TrafficTable"))
 const SocialStatsCard = lazy(() => import("./SocialStatsCard"))
+const FinancialForm = lazy(() => import("@/components/FinancialForm"))
 
 // Skeleton fallback
 function CardSkeleton({ height = 300 }: { height?: number }) {
@@ -35,9 +37,21 @@ export default function AnalyticsDashboard() {
           </Suspense>
         </div>
 
+        <div className="col-span-12 xl:col-span-6">
+          <Suspense fallback={<CardSkeleton height={280} />}>
+            <FinancialForm />
+          </Suspense>
+        </div>
+
         <div className="col-span-12 md:col-span-6 xl:col-span-3">
           <Suspense fallback={<CardSkeleton height={220} />}>
             <RevenueChartCard />
+          </Suspense>
+        </div>
+
+        <div className="col-span-12 md:col-span-6 xl:col-span-3">
+          <Suspense fallback={<CardSkeleton height={220} />}>
+            <SavingsChartCard />
           </Suspense>
         </div>
 

@@ -1,5 +1,6 @@
 "use client"
 
+import React, { useState, useEffect } from "react"
 import { TrendingUp } from "lucide-react"
 import { Bar, BarChart, XAxis } from "recharts"
 
@@ -28,25 +29,37 @@ const chartData = [
 
 const chartConfig = {
   desktop: {
-    label: "Visitors",
+    label: "Dépenses",
     color: "var(--chart-2)",
   },
 } satisfies ChartConfig
 
 export default function VisitorsChartCard() {
+  const [depenses, setDepenses] = useState("$0")
+
+  useEffect(() => {
+    const updateDepenses = () => {
+      const saved = localStorage.getItem("depenses")
+      if (saved) setDepenses(`$${Number(saved).toLocaleString()}`)
+    }
+    updateDepenses()
+    window.addEventListener("financialsUpdated", updateDepenses)
+    return () => window.removeEventListener("financialsUpdated", updateDepenses)
+  }, [])
+
   return (
     <Card className="overflow-hidden h-full">
       <CardHeader>
         <div>
-          <CardDescription className="text-lg">Total Visitors</CardDescription>
+          <CardDescription className="text-lg">Total Dépenses</CardDescription>
           <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-            25,300
+            {depenses}
           </CardTitle>
         </div>
-        <div className="flex items-center gap-1 text-sm font-medium text-green-600">
+        <div className="flex items-center gap-1 text-sm font-medium text-red-600">
           <Badge
             variant="outline"
-            className="gap-1 rounded-full text-green-600"
+            className="gap-1 rounded-full text-red-600"
           >
             <TrendingUp className="h-4 w-4" />
             +8.4%
